@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <!-- Le viewport permet au CSS de s'adapter à la largeur du téléphone. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon Cinéma</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- defer attend que le HTML soit chargé avant d'exécuter le JavaScript. -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="entete">
+    <div class="conteneur">
+      <p class="surtitre">LE GRAND ÉCRAN, À VOTRE FAÇON</p>
+      <h1>Mon Cinéma<span aria-hidden="true">.</span></h1>
+      <p>Composez votre sélection, trouvez votre prochaine séance.</p>
+    </div>
+  </header>
+
+  <main class="conteneur disposition">
+    <!-- Chaque label est lié à son champ par for et id. -->
+    <section class="panneau ajout" aria-labelledby="titre-ajout">
+      <p class="surtitre">LE CATALOGUE S’AGRANDIT</p>
+      <h2 id="titre-ajout">Ajouter un film</h2>
+      <form id="formulaire-film">
+        <label for="titre">Titre du film</label>
+        <input id="titre" name="titre" type="text" placeholder="Ex. : Interstellar" maxlength="120" required>
+
+        <div class="deux-champs">
+          
+          <div>
+            <label for="prix">Prix (€)</label>
+            <input id="prix" name="prix" type="number" min="0" step="0.01" placeholder="12" required>
+          </div>
+        </div>
+
+        <label for="genre">Catégorie</label>
+        <select id="genre" name="genre" required>
+          <option value="">Choisir une catégorie</option>
+          <option>Action</option><option>RPG</option><option>Sport</option>
+          <option>Aventure</option>
+        </select>
+        <button class="bouton-principal" type="submit">Ajouter au catalogue</button>
+      </form>
+      <!-- aria-live annonce les confirmations et erreurs sans déplacer le focus. -->
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+      <aside class="note"><strong>La jeux à prix doux</strong><br>15 % de réduction sur les billets à plus de 10 €.</aside>
+      <p class="petite-note">Catalogue d’entraînement : les modifications sont conservées jusqu’au rechargement de la page.</p>
+    </section>
+
+    <section class="catalogue" aria-labelledby="titre-catalogue">
+      <div class="titre-catalogue">
+        <div><p class="surtitre">À L’AFFICHE</p><h2 id="titre-catalogue">Votre sélection</h2></div>
+        <p id="compteur" class="compteur">Nombre de films : 0</p>
+      </div>
+
+      <!-- Les filtres sont cumulables : un film doit respecter tous les choix. -->
+      <div class="panneau filtres">
+        <div class="recherche">
+          <label for="recherche">Rechercher un titre</label>
+          <input id="recherche" type="search" placeholder="Quel film cherchez-vous ?">
+        </div>
+        <div>
+          <label for="filtre-genre">Genre</label>
+          <select id="filtre-genre">
+            <option value="">Tous les genres</option>
+            <option>Action</option><option>Comédie</option><option>Horreur</option>
+            <option>Animation</option><option>Drame</option>
+          </select>
+        </div>
+        <div>
+          <label for="prix-maximum">Prix max. avant promo (€)</label>
+          <input id="prix-maximum" type="number" min="0" step="0.01" placeholder="Sans limite">
+        </div>
+        <label class="case" for="films-courts"><input id="films-courts" type="checkbox"> Moins de 120 minutes</label>
+        <div class="actions-filtres">
+          <button id="films-longs" type="button" aria-pressed="false">Afficher les films longs</button>
+          <button id="reinitialiser" class="bouton-discret" type="button">Réinitialiser</button>
+        </div>
+      </div>
+      <p id="resultats" class="petite-note" role="status" aria-live="polite"></p>
+      <!-- Toutes les cartes sont créées dans script.js, avec innerHTML. -->
+      <div id="liste-films" class="grille-films"></div>
+    </section>
+  </main>
+  <footer class="conteneur pied-page">Mon Cinéma · Projet d’entraînement JavaScript</footer>
+</body>
+</html>

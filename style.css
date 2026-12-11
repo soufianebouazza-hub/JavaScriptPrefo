@@ -1,0 +1,87 @@
+/* Variables : les couleurs sont centralisées pour faciliter les changements. */
+:root {
+  --fond: #f5f4ef;
+  --papier: #ffffff;
+  --texte: #21372e;
+  --secondaire: #596960;
+  --vert: #254f3c;
+  --bordure: #d9e0d9;
+  --orange: #a64c08;
+}
+
+/* border-box inclut les bordures et le padding dans les dimensions. */
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fond); color: var(--texte); font-family: Arial, sans-serif; line-height: 1.5; }
+.conteneur { width: min(1200px, calc(100% - 48px)); margin-inline: auto; }
+.entete { background: var(--vert); color: white; padding: 48px 0 42px; }
+.entete p:last-child { color: #e0e9df; margin-bottom: 0; }
+.surtitre { font-size: .68rem; font-weight: 700; letter-spacing: .16em; margin: 0 0 10px; }
+h1 { font-family: Georgia, serif; font-size: clamp(2.6rem, 6vw, 4.5rem); line-height: 1.1; margin: 0; }
+h1 span { color: #edbd72; }
+h2 { font-family: Georgia, serif; font-size: 1.75rem; line-height: 1.2; margin: 0 0 24px; }
+
+/* Grid crée une colonne de formulaire et une colonne de catalogue plus large. */
+.disposition { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 32px; align-items: start; padding-top: 36px; }
+.panneau { background: var(--papier); border: 1px solid var(--bordure); border-radius: 16px; padding: 24px; }
+.ajout { position: sticky; top: 24px; }
+label { display: block; font-size: .8rem; font-weight: 700; margin-bottom: 7px; }
+input, select, button { font: inherit; }
+input, select { width: 100%; min-width: 0; border: 1px solid #aebdb1; border-radius: 7px; background: white; color: var(--texte); padding: 11px 12px; }
+form input, form select { margin-bottom: 18px; }
+.deux-champs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* Les boutons disposent d'un état de survol et d'un focus visible au clavier. */
+button { cursor: pointer; border: 1px solid var(--bordure); border-radius: 7px; padding: 10px 14px; background: white; color: var(--vert); font-size: .8rem; font-weight: 700; }
+button:hover { background: #eaf0e8; }
+:focus-visible { outline: 3px solid #b86a17; outline-offset: 3px; }
+.bouton-principal { background: var(--vert); color: white; width: 100%; padding: 13px; }
+.bouton-principal:hover { background: #193a2b; }
+.bouton-discret { background: transparent; }
+.message { font-size: .85rem; min-height: 1.5em; color: var(--vert); }
+.message.erreur { color: #ab2525; }
+.note { border-top: 1px solid var(--bordure); padding-top: 18px; font-size: .85rem; }
+.petite-note { color: var(--secondaire); font-size: .78rem; }
+.titre-catalogue { display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+.titre-catalogue h2 { margin-bottom: 20px; }
+.compteur { background: #e4ecdf; border-radius: 25px; padding: 8px 13px; font-size: .76rem; white-space: nowrap; }
+
+/* Le champ de recherche occupe toute la première ligne des filtres. */
+.filtres { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 20px; }
+.recherche, .actions-filtres, .case { grid-column: 1 / -1; }
+.case { display: flex; align-items: center; gap: 9px; margin: 0; font-weight: 400; }
+.case input { width: 17px; height: 17px; accent-color: var(--vert); }
+.actions-filtres { display: flex; flex-wrap: wrap; gap: 8px; }
+#films-longs[aria-pressed="true"] { background: #fff0dc; color: var(--orange); border-color: var(--orange); }
+
+/* Les cartes s'affichent sur deux colonnes quand la place le permet. */
+.grille-films { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.carte-film { background: white; border: 2px solid #e0e5dc; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; min-width: 0; }
+.carte-film h3 { font-family: Georgia, serif; font-size: 1.5rem; line-height: 1.25; margin: 14px 0; overflow-wrap: anywhere; }
+.carte-film p { font-size: .85rem; margin: 5px 0; }
+.genre { align-self: flex-start; background: #edf2e8; color: #3b5439; border-radius: 5px; padding: 4px 8px; font-size: .67rem; font-weight: 700; }
+.prix-promo { font-weight: 700; color: var(--vert); }
+.ancien-prix { color: var(--secondaire); }
+.carte-film .statut-duree { color: var(--secondaire); margin-bottom: 20px; }
+.supprimer { margin-top: auto; align-self: flex-start; color: #943a30; border-color: #e7cfc9; }
+.supprimer:hover { background: #fff0ed; }
+/* Cette classe est ajoutée par classList.add() depuis JavaScript. */
+.film-long { border-color: var(--orange); background: #fffaf1; }
+.vide { grid-column: 1 / -1; text-align: center; padding: 40px 20px; background: white; border: 1px dashed #aebdb1; border-radius: 14px; }
+.pied-page { padding-block: 36px; color: var(--secondaire); font-size: .75rem; }
+
+/* Tablette : le formulaire passe au-dessus du catalogue et n'est plus fixe. */
+@media (max-width: 900px) {
+  .disposition { grid-template-columns: 1fr; gap: 28px; }
+  .ajout { position: static; }
+}
+
+/* Téléphone : une colonne, petites marges et boutons faciles à toucher. */
+@media (max-width: 560px) {
+  .conteneur { width: calc(100% - 28px); }
+  .entete { padding-block: 32px; }
+  .panneau { padding: 18px; }
+  .grille-films, .filtres { grid-template-columns: 1fr; }
+  .titre-catalogue { align-items: flex-start; flex-direction: column; gap: 0; }
+  .compteur { margin: 0 0 18px; }
+  .actions-filtres button { flex: 1; min-height: 44px; }
+}
